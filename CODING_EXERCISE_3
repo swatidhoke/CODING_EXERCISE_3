@@ -1,0 +1,33 @@
+def load_log_file(path):
+    # Read log into dict {computer_name: {username, last_login, file_sent_flag}}
+    pass
+
+def scan_network(subnet):
+    # Ping sweep or use nmap to find online hosts
+    # Return list of (ip, hostname)
+    pass
+
+def send_file_to_user(computer_name, username, filepath):
+    # Use SCP/SMB or another protocol to send file
+    # Return True on success, False otherwise
+    pass
+
+def update_log_file(path, log_data):
+    # Write the updated log back to file
+    pass
+
+def main():
+    log = load_log_file("user_log.csv")
+    online_computers = scan_network("192.168.1.0/24")
+    
+    for ip, hostname in online_computers:
+        if hostname not in log:
+            log[hostname] = {"username": None, "last_login": None, "file_sent_flag": False}
+        
+        user = log[hostname]["username"]
+        if not log[hostname]["file_sent_flag"]:
+            success = send_file_to_user(hostname, user, "message.txt")
+            if success:
+                log[hostname]["file_sent_flag"] = True
+    
+    update_log_file("user_log.csv", log)
